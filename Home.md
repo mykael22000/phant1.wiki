@@ -1,5 +1,9 @@
-Welcome to the phant1 wiki!
+Phant1 is part of a suite of tools to work in Elastic with rich structured alerts.
 
-Phant 
+Phant1 will become a set of tools for generating these alerts.
 
-The [Heffalump Protocol](Heffalump)
+At present there is just a standalone Java program to create some for testing purposes.
+
+The alerts follow the [Heffalump Protocol](Heffalump).
+
+This is all seriously Alpha at this point.

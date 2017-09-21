@@ -7,3 +7,5 @@ At present there is just a standalone Java program to create some for testing pu
 The alerts follow the [Heffalump Protocol](Heffalump).
 
 This is all seriously Alpha at this point.
+
+[Project status update - September 21st](https://youtu.be/o-0ctUGhUL0)

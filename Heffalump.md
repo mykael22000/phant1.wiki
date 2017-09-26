@@ -111,34 +111,57 @@ This is an array of JSON data objects that contain data associated with the aler
 
 While this data can be directly accessed it is intended to be presented to the user in the Phant2 alert viewer when they ask for more detail about an alert.
 
+**process_status**
+
+This is a string that indicates how the alert has been processed.  Values are:
+
+  New - A newly created alert
+  Received - Received by the automated system, ready to be shown to operators
+  Acknowledged - Acknowledged by a human operator who will have taken responsibility for fixing it
+  Completed - The problem has been cleared.  Automatically set for Info and Resolved alerts as they do not represent a problem.
+
+**history**
+
+An array of history records, indicating significant events in the alerts lifecycle.  The elements are in chronological order and each one has the following elements:
+
+  timestamp - when it occured, milliseconds
+  agent - person or software that processed it
+  event - Text string describing the event
+  text - Text string providing more details
+
 ## Example Alert
 
 An example of an alert for a scenario where a Watcher (running on elk.foo.bar.com) is generating a high CPU usage alert for system email.foo.bar.com.
 
 `{`
-
-    `type: Alpha,`
-
-    `timestamp: 1234567896000,`
-
-    `class: "com.bar.foo/HIGH_CPU",`
-
-    `source: "CPU Watcher on elk.foo.bar.com",`
-
-    `source-link: "https://elk.foo.bar.com:5200/query_cpu?host=email.foo.bar.com",`
-
-    `severity="Warning",`
-
-    `text="CPU Usage for email.foo.bar.com is 93%.",`
-
-    `tokens=["email.foo.bar.com","93"],`
-
-    `tags=["host/email.foo.bar.com"],`
-
-    `data=[{history:[{1234567891000,75},{1234567892000,80},{1234567893000,65}, `
-
-                    `{1234567894000,79},{1234567895000,85},{1234567896000,93}]}]`
-
+    `"type": "Alpha",`
+    `"timestamp": 1234567896000,`
+    `"class": "com.bar.foo/HIGH_CPU",`
+    `"source": "CPU Watcher on elk.foo.bar.com",`
+    `"source-link": "https://elk.foo.bar.com:5200/query_cpu?host=email.foo.bar.com",`
+    `"severity":"Warning",`
+    `"text":"CPU Usage for email.foo.bar.com is 93%.",`
+    `"tokens"=["email.foo.bar.com","93"],`
+    `"tags"=["host/email.foo.bar.com"],`
+    `"data"=[{"history":[{1234567891000,75},{1234567892000,80},{1234567893000,65}, `
+                    `{1234567894000,79},{1234567895000,85},{1234567896000,93}]}],`
+    `"process_status":"Acknowledged",`
+    '"history":[ {"timestamp":1234567896000,`
+                     `"agent":"watcher",`
+                     `"event":"created",`
+                      `"text":"CPU Usage for email.foo.bar.com is 93%."},`
+                `{"timestamp":1234567896300,`
+                     `"agent":"server",`
+                     `"event":"received",`
+                      `"text":"Received by server."},`
+                `{"timestamp":1234567901300,`
+                     `"agent":"Fred",`
+                     `"event":"acknowledged",`
+                      `"text":"Looking into it."},`
+                `{"timestamp":1234569004500,`
+                     `"agent":"server",`
+                     `"event":"comment",`
+                      `"text":"Looks like process macro/shand is running hot."}]`
 `}`
 
 

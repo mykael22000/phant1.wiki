@@ -24,9 +24,13 @@ The Phant2 Alert Viewer needs to query the index to display all the alerts from 
 
 ### Keywords
 
-**timestamp **
+**timestamp**
 
-A standard elastic timestamp - milliseconds since the start of the epoc.
+A standard elastic timestamp - milliseconds since the start of the epoc.  This is when the event happened.
+
+**last_updated**
+
+Timestamp for when the alert record was last updated.  This should be the same as the last timestamp in the history data.
 
 **type**
 
